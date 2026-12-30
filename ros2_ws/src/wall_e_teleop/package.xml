@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+
+<package format="3">
+
+  <name>wall_e_teleop</name>
+
+  <version>0.0.0</version>
+
+  <description>
+    Keyboard teleoperation and LiDAR safety for Wall-E
+  </description>
+
+  <maintainer email="karthigeyan@example.com">
+    karthigeyan
+  </maintainer>
+
+  <license>
+    Apache-2.0
+  </license>
+
+
+  <depend>
+    rclpy
+  </depend>
+
+  <depend>
+    geometry_msgs
+  </depend>
+
+  <depend>
+    sensor_msgs
+  </depend>
+
+
+  <test_depend>
+    ament_copyright
+  </test_depend>
+
+  <test_depend>
+    ament_flake8
+  </test_depend>
+
+  <test_depend>
+    ament_pep257
+  </test_depend>
+
+  <test_depend>
+    python3-pytest
+  </test_depend>
+
+
+  <export>
+
+    <build_type>
+      ament_python
+    </build_type>
+
+  </export>
+
+</package>

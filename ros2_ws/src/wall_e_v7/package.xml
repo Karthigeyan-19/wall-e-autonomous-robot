@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>wall_e_v7</name>
+  <version>0.1.0</version>
+  <description>V7 vision-derived navigation experiments for WALL-E</description>
+  <maintainer email="maintainer@example.com">WALL-E project</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>wall_e_description</exec_depend>
+  <exec_depend>wall_e_vision</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

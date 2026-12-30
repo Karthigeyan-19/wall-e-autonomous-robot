@@ -1,0 +1,794 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="wall_e">
+
+  <!-- ================================================= -->
+  <!-- MATERIALS -->
+  <!-- ================================================= -->
+
+  <material name="wall_e_yellow">
+    <color rgba="0.95 0.75 0.05 1"/>
+  </material>
+
+  <material name="dark_gray">
+    <color rgba="0.10 0.10 0.10 1"/>
+  </material>
+
+  <material name="head_gray">
+    <color rgba="0.55 0.55 0.55 1"/>
+  </material>
+
+  <material name="sensor_blue">
+    <color rgba="0.10 0.30 0.80 1"/>
+  </material>
+
+  <material name="camera_black">
+    <color rgba="0.03 0.03 0.03 1"/>
+  </material>
+
+
+  <!-- ================================================= -->
+  <!-- MAIN BODY -->
+  <!-- ================================================= -->
+
+  <link name="base_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/body.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="wall_e_yellow"/>
+    </visual>
+
+
+    <collision>
+
+      <origin xyz="-0.02 0 0.02"
+              rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.40 0.34 0.33"/>
+      </geometry>
+
+    </collision>
+
+
+    <inertial>
+
+      <origin xyz="-0.02 0 0.02"
+              rpy="0 0 0"/>
+
+      <mass value="10.0"/>
+
+      <inertia
+        ixx="0.187"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.224"
+        iyz="0.0"
+        izz="0.230"/>
+
+    </inertial>
+
+  </link>
+
+
+  <!-- ================================================= -->
+  <!-- HEAD -->
+  <!-- ================================================= -->
+
+  <link name="head_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/head.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="head_gray"/>
+    </visual>
+
+  </link>
+
+
+  <joint name="head_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="head_link"/>
+
+    <origin xyz="0 0 0"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- LEFT ARM -->
+  <!-- ================================================= -->
+
+  <link name="left_arm_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/left_arm.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="wall_e_yellow"/>
+    </visual>
+
+  </link>
+
+
+  <joint name="left_arm_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="left_arm_link"/>
+
+    <origin xyz="0 0 0"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- RIGHT ARM -->
+  <!-- ================================================= -->
+
+  <link name="right_arm_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/right_arm.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="wall_e_yellow"/>
+    </visual>
+
+  </link>
+
+
+  <joint name="right_arm_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="right_arm_link"/>
+
+    <origin xyz="0 0 0"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- LEFT TRACK VISUAL -->
+  <!-- ================================================= -->
+
+  <link name="left_track_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/left_track.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="dark_gray"/>
+    </visual>
+
+  </link>
+
+
+  <joint name="left_track_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="left_track_link"/>
+
+    <origin xyz="0 0 0"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- RIGHT TRACK VISUAL -->
+  <!-- ================================================= -->
+
+  <link name="right_track_link">
+
+    <visual>
+      <geometry>
+        <mesh
+          filename="package://wall_e_description/meshes/right_track.stl"
+          scale="1 1 1"/>
+      </geometry>
+
+      <material name="dark_gray"/>
+    </visual>
+
+  </link>
+
+
+  <joint name="right_track_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="right_track_link"/>
+
+    <origin xyz="0 0 0"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- LiDAR -->
+  <!-- ================================================= -->
+
+  <link name="lidar_link">
+
+    <visual>
+      <geometry>
+        <cylinder
+          radius="0.035"
+          length="0.04"/>
+      </geometry>
+
+      <material name="sensor_blue"/>
+    </visual>
+
+
+    <collision>
+      <geometry>
+        <cylinder
+          radius="0.035"
+          length="0.04"/>
+      </geometry>
+    </collision>
+
+
+    <inertial>
+
+      <mass value="0.15"/>
+
+      <inertia
+        ixx="0.000066"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.000066"
+        iyz="0.0"
+        izz="0.000092"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="lidar_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+
+    <origin xyz="0.12 0 0.23"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <gazebo reference="lidar_link">
+
+    <sensor name="wall_e_lidar"
+            type="gpu_lidar">
+
+      <topic>scan</topic>
+
+      <update_rate>10</update_rate>
+
+      <ray>
+
+        <scan>
+
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+
+        </scan>
+
+
+        <range>
+          <min>0.12</min>
+          <max>8.0</max>
+          <resolution>0.01</resolution>
+        </range>
+
+      </ray>
+
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+
+    </sensor>
+
+  </gazebo>
+
+
+  <!-- ================================================= -->
+  <!-- RGB CAMERA -->
+  <!-- ================================================= -->
+
+  <link name="camera_link">
+
+    <visual>
+
+      <geometry>
+        <box size="0.035 0.045 0.030"/>
+      </geometry>
+
+      <material name="camera_black"/>
+
+    </visual>
+
+
+    <inertial>
+
+      <mass value="0.05"/>
+
+      <inertia
+        ixx="0.00001"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00001"
+        iyz="0.0"
+        izz="0.00001"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="camera_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+
+    <origin xyz="0.16 0 0.35"
+            rpy="0 0 0"/>
+
+  </joint>
+
+
+  <link name="camera_optical_frame"/>
+
+
+  <joint name="camera_optical_joint"
+         type="fixed">
+
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+
+    <origin
+      xyz="0 0 0"
+      rpy="-1.5708 0 -1.5708"/>
+
+  </joint>
+
+
+  <gazebo reference="camera_link">
+
+    <sensor name="wall_e_camera"
+            type="camera">
+
+      <always_on>true</always_on>
+
+      <update_rate>20</update_rate>
+
+      <visualize>true</visualize>
+
+      <topic>camera/image_raw</topic>
+
+
+      <camera>
+
+        <horizontal_fov>1.047</horizontal_fov>
+
+
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+
+
+        <clip>
+          <near>0.05</near>
+          <far>20.0</far>
+        </clip>
+
+
+        <camera_info_topic>
+          camera/camera_info
+        </camera_info_topic>
+
+
+        <optical_frame_id>
+          camera_optical_frame
+        </optical_frame_id>
+
+      </camera>
+
+    </sensor>
+
+  </gazebo>
+
+
+  <!-- ================================================= -->
+  <!-- IMU -->
+  <!-- ================================================= -->
+
+  <!--
+       IMU is positioned close to Wall-E's centre of mass.
+
+       +X = forward
+       +Y = left
+       +Z = up
+  -->
+
+  <link name="imu_link">
+
+    <inertial>
+
+      <mass value="0.01"/>
+
+      <inertia
+        ixx="0.000001"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.000001"
+        iyz="0.0"
+        izz="0.000001"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="imu_joint"
+         type="fixed">
+
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+
+    <origin
+      xyz="-0.02 0 0.02"
+      rpy="0 0 0"/>
+
+  </joint>
+
+
+  <gazebo reference="imu_link">
+
+    <sensor name="wall_e_imu"
+            type="imu">
+
+      <always_on>true</always_on>
+
+      <update_rate>50</update_rate>
+
+      <visualize>false</visualize>
+
+      <topic>imu/data</topic>
+
+    </sensor>
+
+  </gazebo>
+
+
+  <!-- ================================================= -->
+  <!-- FRONT LEFT VIRTUAL WHEEL -->
+  <!-- ================================================= -->
+
+  <link name="front_left_wheel_link">
+
+    <collision>
+
+      <origin xyz="0 0 0"
+              rpy="1.5708 0 0"/>
+
+      <geometry>
+        <cylinder
+          radius="0.11"
+          length="0.08"/>
+      </geometry>
+
+    </collision>
+
+
+    <inertial>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00356"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00605"
+        iyz="0.0"
+        izz="0.00356"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="front_left_wheel_joint"
+         type="continuous">
+
+    <parent link="base_link"/>
+    <child link="front_left_wheel_link"/>
+
+    <origin
+      xyz="0.08 0.24 -0.244"
+      rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- REAR LEFT VIRTUAL WHEEL -->
+  <!-- ================================================= -->
+
+  <link name="rear_left_wheel_link">
+
+    <collision>
+
+      <origin xyz="0 0 0"
+              rpy="1.5708 0 0"/>
+
+      <geometry>
+        <cylinder
+          radius="0.11"
+          length="0.08"/>
+      </geometry>
+
+    </collision>
+
+
+    <inertial>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00356"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00605"
+        iyz="0.0"
+        izz="0.00356"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="rear_left_wheel_joint"
+         type="continuous">
+
+    <parent link="base_link"/>
+    <child link="rear_left_wheel_link"/>
+
+    <origin
+      xyz="-0.14 0.24 -0.244"
+      rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- FRONT RIGHT VIRTUAL WHEEL -->
+  <!-- ================================================= -->
+
+  <link name="front_right_wheel_link">
+
+    <collision>
+
+      <origin xyz="0 0 0"
+              rpy="1.5708 0 0"/>
+
+      <geometry>
+        <cylinder
+          radius="0.11"
+          length="0.08"/>
+      </geometry>
+
+    </collision>
+
+
+    <inertial>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00356"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00605"
+        iyz="0.0"
+        izz="0.00356"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="front_right_wheel_joint"
+         type="continuous">
+
+    <parent link="base_link"/>
+    <child link="front_right_wheel_link"/>
+
+    <origin
+      xyz="0.08 -0.24 -0.244"
+      rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- REAR RIGHT VIRTUAL WHEEL -->
+  <!-- ================================================= -->
+
+  <link name="rear_right_wheel_link">
+
+    <collision>
+
+      <origin xyz="0 0 0"
+              rpy="1.5708 0 0"/>
+
+      <geometry>
+        <cylinder
+          radius="0.11"
+          length="0.08"/>
+      </geometry>
+
+    </collision>
+
+
+    <inertial>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00356"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00605"
+        iyz="0.0"
+        izz="0.00356"/>
+
+    </inertial>
+
+  </link>
+
+
+  <joint name="rear_right_wheel_joint"
+         type="continuous">
+
+    <parent link="base_link"/>
+    <child link="rear_right_wheel_link"/>
+
+    <origin
+      xyz="-0.14 -0.24 -0.244"
+      rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+  </joint>
+
+
+  <!-- ================================================= -->
+  <!-- ROS 2 CONTROL -->
+  <!-- ================================================= -->
+
+  <ros2_control
+    name="GazeboSimSystem"
+    type="system">
+
+    <hardware>
+
+      <plugin>
+        gz_ros2_control/GazeboSimSystem
+      </plugin>
+
+    </hardware>
+
+
+    <joint name="front_left_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+
+    <joint name="rear_left_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+
+    <joint name="front_right_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+
+    <joint name="rear_right_wheel_joint">
+
+      <command_interface name="velocity"/>
+
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+
+    </joint>
+
+  </ros2_control>
+
+
+  <!-- ================================================= -->
+  <!-- GAZEBO ROS 2 CONTROL -->
+  <!-- ================================================= -->
+
+  <gazebo>
+
+    <plugin
+      filename="libgz_ros2_control-system.so"
+      name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+
+      <parameters>
+        $(find wall_e_description)/config/controllers.yaml
+      </parameters>
+
+    </plugin>
+
+  </gazebo>
+
+
+</robot>

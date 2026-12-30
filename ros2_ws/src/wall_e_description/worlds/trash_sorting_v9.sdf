@@ -1,0 +1,258 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="trash_collection">
+    <!-- The robot remains wall_e_description/urdf/wall_e.urdf.xacro (unchanged). -->
+    <physics name="physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <scene><ambient>0.35 0.35 0.35 1</ambient><background>0.8 0.88 0.94 1</background></scene>
+<model name="collection_floor">
+  <static>true</static>
+  <pose>0 0 -0.05 0 0 0</pose>
+  <link name="link">
+    <collision name="collision"><geometry><box><size>9 7 0.1</size></box></geometry></collision>
+    <visual name="visual"><geometry><box><size>9 7 0.1</size></box></geometry>
+      <material><ambient>0.72 0.74 0.73 1</ambient><diffuse>0.72 0.74 0.73 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="north_boundary">
+  <static>true</static>
+  <pose>0 3.5 0.50 0 0 0</pose>
+  <link name="link">
+    <collision name="collision"><geometry><box><size>9 0.12 1.00</size></box></geometry></collision>
+    <visual name="visual"><geometry><box><size>9 0.12 1.00</size></box></geometry>
+      <material><ambient>0.42 0.46 0.52 1</ambient><diffuse>0.42 0.46 0.52 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="south_boundary">
+  <static>true</static>
+  <pose>0 -3.5 0.50 0 0 0</pose>
+  <link name="link">
+    <collision name="collision"><geometry><box><size>9 0.12 1.00</size></box></geometry></collision>
+    <visual name="visual"><geometry><box><size>9 0.12 1.00</size></box></geometry>
+      <material><ambient>0.42 0.46 0.52 1</ambient><diffuse>0.42 0.46 0.52 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="east_boundary">
+  <static>true</static>
+  <pose>4.5 0 0.50 0 0 0</pose>
+  <link name="link">
+    <collision name="collision"><geometry><box><size>0.12 7 1.00</size></box></geometry></collision>
+    <visual name="visual"><geometry><box><size>0.12 7 1.00</size></box></geometry>
+      <material><ambient>0.42 0.46 0.52 1</ambient><diffuse>0.42 0.46 0.52 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="west_boundary">
+  <static>true</static>
+  <pose>-4.5 0 0.50 0 0 0</pose>
+  <link name="link">
+    <collision name="collision"><geometry><box><size>0.12 7 1.00</size></box></geometry></collision>
+    <visual name="visual"><geometry><box><size>0.12 7 1.00</size></box></geometry>
+      <material><ambient>0.42 0.46 0.52 1</ambient><diffuse>0.42 0.46 0.52 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- blue plastic bottle | target at (1.8, 0.0) -->
+<model name="trash_01_blue_bottle">
+  <static>true</static>
+  <pose>1.8 0.0 0.100 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><cylinder><radius>0.065</radius><length>0.2</length></cylinder></geometry></collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.065</radius><length>0.2</length></cylinder></geometry>
+      <material><ambient>0.1 0.45 0.92 1</ambient><diffuse>0.1 0.45 0.92 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- red drinks can | target at (2.6, 1.6) -->
+<model name="trash_02_red_can">
+  <static>true</static>
+  <pose>2.6 1.6 0.075 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><cylinder><radius>0.08</radius><length>0.15</length></cylinder></geometry></collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.08</radius><length>0.15</length></cylinder></geometry>
+      <material><ambient>0.94 0.18 0.12 1</ambient><diffuse>0.94 0.18 0.12 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- green carton | target at (0.6, 2.1) -->
+<model name="trash_03_green_carton">
+  <static>true</static>
+  <pose>0.6 2.1 0.090 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><box><size>0.2 0.12 0.18</size></box></geometry></collision>
+    <visual name="visual">
+      <geometry><box><size>0.2 0.12 0.18</size></box></geometry>
+      <material><ambient>0.2 0.78 0.24 1</ambient><diffuse>0.2 0.78 0.24 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- yellow paper | target at (-1.8, 1.2) -->
+<model name="trash_04_yellow_paper">
+  <static>true</static>
+  <pose>-1.8 1.2 0.018 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><box><size>0.22 0.18 0.035</size></box></geometry></collision>
+    <visual name="visual">
+      <geometry><box><size>0.22 0.18 0.035</size></box></geometry>
+      <material><ambient>0.94 0.82 0.12 1</ambient><diffuse>0.94 0.82 0.12 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- cyan plastic bottle | target at (-1.8, -1.4) -->
+<model name="trash_05_cyan_bottle">
+  <static>true</static>
+  <pose>-1.8 -1.4 0.100 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><cylinder><radius>0.065</radius><length>0.2</length></cylinder></geometry></collision>
+    <visual name="visual">
+      <geometry><cylinder><radius>0.065</radius><length>0.2</length></cylinder></geometry>
+      <material><ambient>0.05 0.82 0.88 1</ambient><diffuse>0.05 0.82 0.88 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<!-- orange carton | target at (0.6, -2.0) -->
+<model name="trash_06_orange_carton">
+  <static>true</static>
+  <pose>0.6 -2.0 0.100 0 0 0</pose>
+  <link name="litter">
+    <collision name="collision"><geometry><box><size>0.18 0.15 0.2</size></box></geometry></collision>
+    <visual name="visual">
+      <geometry><box><size>0.18 0.15 0.2</size></box></geometry>
+      <material><ambient>0.98 0.43 0.12 1</ambient><diffuse>0.98 0.43 0.12 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+  
+<!-- V9 category bins. Neutral grayscale avoids confusing V5 colour segmentation.
+     West wall: navigable approach from EAST. Each bin has an open top. -->
+<model name="bin_plastic">
+  <static>true</static>
+  <pose>-3.65 -2.250 0 0 0 0</pose>
+  <link name="bin_link">
+    <collision name="base_collision"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry></collision>
+    <visual name="base_visual"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry>
+      <material><ambient>0.24 0.25 0.26 1</ambient><diffuse>0.24 0.25 0.26 1</diffuse></material>
+    </visual>
+    <collision name="west_collision"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="west_visual"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.24 0.25 0.26 1</ambient><diffuse>0.24 0.25 0.26 1</diffuse></material>
+    </visual>
+    <collision name="east_collision"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="east_visual"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.24 0.25 0.26 1</ambient><diffuse>0.24 0.25 0.26 1</diffuse></material>
+    </visual>
+    <collision name="north_collision"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="north_visual"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.24 0.25 0.26 1</ambient><diffuse>0.24 0.25 0.26 1</diffuse></material>
+    </visual>
+    <collision name="south_collision"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="south_visual"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.24 0.25 0.26 1</ambient><diffuse>0.24 0.25 0.26 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="bin_metal">
+  <static>true</static>
+  <pose>-3.65 0.000 0 0 0 0</pose>
+  <link name="bin_link">
+    <collision name="base_collision"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry></collision>
+    <visual name="base_visual"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry>
+      <material><ambient>0.45 0.46 0.47 1</ambient><diffuse>0.45 0.46 0.47 1</diffuse></material>
+    </visual>
+    <collision name="west_collision"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="west_visual"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.45 0.46 0.47 1</ambient><diffuse>0.45 0.46 0.47 1</diffuse></material>
+    </visual>
+    <collision name="east_collision"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="east_visual"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.45 0.46 0.47 1</ambient><diffuse>0.45 0.46 0.47 1</diffuse></material>
+    </visual>
+    <collision name="north_collision"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="north_visual"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.45 0.46 0.47 1</ambient><diffuse>0.45 0.46 0.47 1</diffuse></material>
+    </visual>
+    <collision name="south_collision"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="south_visual"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.45 0.46 0.47 1</ambient><diffuse>0.45 0.46 0.47 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+<model name="bin_paper">
+  <static>true</static>
+  <pose>-3.65 2.250 0 0 0 0</pose>
+  <link name="bin_link">
+    <collision name="base_collision"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry></collision>
+    <visual name="base_visual"><pose>0 0 0.05 0 0 0</pose>
+      <geometry><box><size>0.65 0.76 0.10</size></box></geometry>
+      <material><ambient>0.62 0.63 0.64 1</ambient><diffuse>0.62 0.63 0.64 1</diffuse></material>
+    </visual>
+    <collision name="west_collision"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="west_visual"><pose>-0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.62 0.63 0.64 1</ambient><diffuse>0.62 0.63 0.64 1</diffuse></material>
+    </visual>
+    <collision name="east_collision"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry></collision>
+    <visual name="east_visual"><pose>0.305 0 0.405 0 0 0</pose>
+      <geometry><box><size>0.055 0.76 0.71</size></box></geometry>
+      <material><ambient>0.62 0.63 0.64 1</ambient><diffuse>0.62 0.63 0.64 1</diffuse></material>
+    </visual>
+    <collision name="north_collision"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="north_visual"><pose>0 0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.62 0.63 0.64 1</ambient><diffuse>0.62 0.63 0.64 1</diffuse></material>
+    </visual>
+    <collision name="south_collision"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry></collision>
+    <visual name="south_visual"><pose>0 -0.352 0.405 0 0 0</pose>
+      <geometry><box><size>0.65 0.055 0.71</size></box></geometry>
+      <material><ambient>0.62 0.63 0.64 1</ambient><diffuse>0.62 0.63 0.64 1</diffuse></material>
+    </visual>
+  </link>
+</model>
+  </world>
+</sdf>

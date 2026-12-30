@@ -1,0 +1,26 @@
+# ROS 2 generated workspace directories
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# SOLIDWORKS temporary and backup files
+~$*
+*.tmp
+*.bak
+
+# Local credentials
+.env
+.env.*
+!.env.example
